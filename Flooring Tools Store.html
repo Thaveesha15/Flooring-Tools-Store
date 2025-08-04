@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flooring Tools Store | Professional solutions for Every Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #f39c12;
+            --light: #ecf0f1;
+            --dark: #34495e;
+            --gray: #95a5a6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-right: 15px;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+        
+        .logo-text .first-line {
+            display: block;
+            margin-bottom: 2px;
+        }
+        
+        .logo-text .floor {
+            color: white;
+        }
+        
+        .logo-text .ing {
+            color: var(--accent);
+        }
+        
+        .logo-text .tools {
+            color: white;
+            margin-left: 8px;
+        }
+        
+        .logo-text .store {
+            color: white;
+            display: block;
+        }
+        
+        nav {
+            flex: 2;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+        
+        nav ul li {
+            margin: 0 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('we.jpeg');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Categories Section */
+        .categories {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .category-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .category-content {
+            padding: 25px;
+        }
+        
+        .category-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .category-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .category-content .btn {
+            background-color: var(--primary);
+        }
+        
+        .category-content .btn:hover {
+            background-color: var(--dark);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-img {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .about-content h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .about-content p {
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .about-stats {
+            display: flex;
+            margin-top: 30px;
+        }
+        
+        .stat {
+            margin-right: 40px;
+        }
+        
+        .stat h3 {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .stat p {
+            color: var(--gray);
+        }
+        
+        /* Project Gallery Section */
+        .project-gallery {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: 250px;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        .gallery-caption h3 {
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 0; /* Removed bottom padding to handle separately */
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .footer-col p {
+            color: #bdc3c7;
+            margin-bottom: 20px;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-col ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent);
+        }
+        
+        .copyright {
+            background-color: var(--primary); /* Ensure it has the same blue background */
+            text-align: center;
+            padding: 20px 0;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+            width: 100%;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Footer Contact Roles */
+        .footer-contact-roles {
+            margin-top: 15px;
+        }
+        
+        .footer-contact-role {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .footer-contact-role i {
+            color: var(--accent);
+            margin-right: 10px;
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+        
+        .footer-contact-role-content h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: white;
+        }
+        
+        .footer-contact-role-content p {
+            margin: 0;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .logo-text {
+                font-size: 1.6rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+                justify-content: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 5px 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .about-content h2 {
+                font-size: 2rem;
+            }
+            
+            .logo-text {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="FLOORING TOOLS stor logo.jpeg" alt="Flooring Tools Store Logo">
+                <div class="logo-text">
+                    <span class="first-line">
+                        <span class="floor">FLOOR</span><span class="ing">ING</span><span class="tools"> TOOLS</span>
+                    </span>
+                    <span class="store">STORE</span>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#gallery">Projects</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Flooring Tools Store</h1>
+            <p>Professional solutions for Every Project</p>
+            <p>High-quality flooring tools, welding equipment, and fabrication supplies since 2020. Serving professionals with reliable tools and exceptional service.</p>
+            <a href="#categories" class="btn">Browse Categories</a>
+        </div>
+    </section>
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Product Categories</h2>
+                <p>We offer a comprehensive range of professional solutions for all your construction and fabrication needs</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('dreamstime_m_8701600.jpeg');"></div>
+                    <div class="category-content">
+                        <h3>TIG Welding</h3>
+                        <p>Precision welding equipment for stainless steel, aluminum, and exotic metals</p>
+                        <a href="#" class="btn">View Products</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('product-1000x1000.jpeg');"></div>
+                    <div class="category-content">
+                        <h3>Arc Welding</h3>
+                        <p>Heavy-duty welding machines for industrial and construction applications</p>
+                        <a href="#" class="btn">View Products</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('at.jpeg');"></div>
+                    <div class="category-content">
+                        <h3>Glass Roofing</h3>
+                        <p>Specialized tools for glass installation, cutting, and structural support</p>
+                        <a href="#" class="btn">View Products</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('er.jpeg');"></div>
+                    <div class="category-content">
+                        <h3>Glass Hand Railing</h3>
+                        <p>Precision tools for glass railing fabrication, drilling, and mounting</p>
+                        <a href="#" class="btn">View Products</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('WhatsApp_Image_2025-08-03_at_8.24.02_PM.jpeg');"></div>
+                    <div class="category-content">
+                        <h3>Aluminum Fabricating</h3>
+                        <p>Cutters, benders, and fasteners for aluminum framework and structures</p>
+                        <a href="#" class="btn">View Products</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Project Gallery Section -->
+    <section class="project-gallery" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Projects</h2>
+                <p>Explore our portfolio of modern architectural installations using our tools and materials</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="WhatsApp_Image_2025-08-03_at_8.24.02_PM.jpeg" alt="Modern Balcony with Metal Railing">
+                    <div class="gallery-caption">
+                        <h3>Modern Balcony Design</h3>
+                        <p>Silver metal railing with stone and white composite pillars</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp_Image_2025-08-03_at_8.23.48_PM.jpeg" alt="Black Metal Railing Balcony">
+                    <div class="gallery-caption">
+                        <h3>Minimalist Balcony</h3>
+                        <p>Black metal railing with wood and white wall combination</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp_Image_2025-08-03_at_8.21.49_PM.jpeg" alt="Stainless Steel and Glass Railing">
+                    <div class="gallery-caption">
+                        <h3>Roof Platform Safety</h3>
+                        <p>Stainless steel railing with glass panels on modern building</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp_Image_2025-08-03_at_8.22.45_PM.jpeg" alt="Frosted Glass Balcony">
+                    <div class="gallery-caption">
+                        <h3>Frosted Glass Railing</h3>
+                        <p>Contemporary balcony with frosted glass and metal supports</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp_Image_2025-08-03_at_8.22.31_PM.jpeg" alt="Modern Building Facade">
+                    <div class="gallery-caption">
+                        <h3>Modern Residential Design</h3>
+                        <p>Two-story glass balconies with stone and white facade</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-img" style="background-image: url('act.jpeg');"></div>
+                <div class="about-content">
+                    <h2>About Flooring Tools Store</h2>
+                    <p>Established in 2020, Flooring Tools Store has quickly become a trusted supplier of professional solutions and equipment for contractors and fabricators across the region.</p>
+                    <p>Our mission is to provide high-quality tools with exceptional customer service. We're committed to helping professionals complete their projects efficiently and to the highest standards.</p>
+                    <p>Our team consists of knowledgeable experts with extensive experience in the construction and fabrication industries, ready to provide technical advice and support.</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <h3>5+</h3>
+                            <p>Years in Business</p>
+                        </div>
+                        <div class="stat">
+                            <h3>500+</h3>
+                            <p>Products Available</p>
+                        </div>
+                        <div class="stat">
+                            <h3>100%</h3>
+                            <p>Customer Satisfaction</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Flooring Tools Store</h3>
+                    <p>Providing high-quality tools and equipment for professionals since 2020. Your trusted partner for all construction and fabrication needs.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#gallery">Projects</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Product Categories</h3>
+                    <ul>
+                        <li><a href="#">TIG Welding</a></li>
+                        <li><a href="#">Arc Welding</a></li>
+                        <li><a href="#">Glass Roofing</a></li>
+                        <li><a href="#">Glass Hand Railing</a></li>
+                        <li><a href="#">Aluminum Fabricating</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col" id="contact">
+                    <h3>Contact Info</h3>
+                    <div class="footer-contact-roles">
+                        <div class="footer-contact-role">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="footer-contact-role-content">
+                                <h4>Location</h4>
+                                <p>422/1/1, Kandy road Peliyagoda, Kelaniya 10620</p>
+                            </div>
+                        </div>
+                        <div class="footer-contact-role">
+                            <i class="fas fa-phone-alt"></i>
+                            <div class="footer-contact-role-content">
+                                <h4>Phone</h4>
+                                <p>0765787580</p>
+                            </div>
+                        </div>
+                        <div class="footer-contact-role">
+                            <i class="fab fa-whatsapp"></i>
+                            <div class="footer-contact-role-content">
+                                <h4>WhatsApp</h4>
+                                <p>0765787580</p>
+                            </div>
+                        </div>
+                        <div class="footer-contact-role">
+                            <i class="fas fa-envelope"></i>
+                            <div class="footer-contact-role-content">
+                                <h4>Email</h4>
+                                <p>diflooringtools@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="footer-contact-role">
+                            <i class="fab fa-facebook"></i>
+                            <div class="footer-contact-role-content">
+                                <h4>Facebook</h4>
+                                <p>0765787580</p>
+                            </div>
+                       </div>
+                </div>
+            </div>
+        </div>
+        <!-- Copyright Section - Outside the container to span full width -->
+        <div class="copyright">
+            <p>&copy; 2023 Flooring Tools Store. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
